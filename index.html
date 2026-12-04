@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="description" content="Nayan Vayada, Cloud and DevOps engineer. AWS, Kubernetes, Terraform and cloud security projects, with a short video intro.">
+<meta property="og:title" content="Nayan Vayada · Cloud &amp; DevOps Engineer">
+<meta property="og:description" content="AWS, EKS, Terraform and cloud security projects with real run-day numbers.">
+<meta property="og:type" content="website">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nayan Vayada · Cloud &amp; DevOps Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{--bg:#f6efe6;--ink:#241a14;--mute:#6b5a4e;--card:#fffaf3;--line:#e3d6c6;--accent:#d9582b}
+@media (prefers-color-scheme:dark){:root{--bg:#17110d;--ink:#f3e8dc;--mute:#b9a695;--card:#211812;--line:#3a2b20;--accent:#f0764a}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+a{color:inherit}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+nav .logo{font-family:"Instrument Serif",serif;font-size:24px;text-decoration:none;white-space:nowrap}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+nav a.l{text-decoration:none;color:var(--mute)}
+nav a.l:hover{color:var(--accent)}
+@media (max-width:640px){nav ul{gap:14px;font-size:13px}nav li.hide{display:none}}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Nayan Vayada</a>
+  <ul>
+    <li><a class="l" href="#about">About</a></li>
+    <li class="hide"><a class="l" href="#path">Experience</a></li>
+    <li><a class="l" href="#work">Projects</a></li>
+    <li class="hide"><a class="l" href="#skills">Skills</a></li>
+    <li><a class="l" href="#contact">Contact</a></li>
+  </ul>
+</div></nav>
+
+<style>
+#top{padding:28px 0 56px}
+.hero2{display:grid;grid-template-columns:.74fr 1.26fr;gap:8px;align-items:stretch;border-radius:30px;color:#fff;overflow:hidden;position:relative;
+  background:radial-gradient(120% 90% at 78% 40%,#f0885a 0%,#d9582b 45%,#a93a14 100%);box-shadow:0 40px 80px -40px rgba(169,58,20,.7)}
+.copy{padding:56px 0 56px 48px;position:relative;z-index:2}
+.eyebrow{font:500 12px/1.4 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#ffe2b8}
+.copy h1{font-size:clamp(40px,5.2vw,66px);margin:18px 0 20px}
+.copy h1 em{font-style:italic;color:#ffe2b8}
+.copy p.lead{font-size:17px;color:#ffeede;max-width:470px;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;border:1px solid currentColor}
+.hero2 .btn{color:#fff;padding:11px 15px;font-size:14px}.hero2 .btns{gap:9px}
+.hero2 .btn.p{background:#fff;color:#a93a14;border-color:#fff}
+.hero2 .btn:hover{background:rgba(255,255,255,.18)}
+.hero2 .btn.p:hover{background:#ffe2b8}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.chip{font:500 12px/1 "JetBrains Mono",monospace;padding:7px 10px;border:1px solid rgba(255,255,255,.4);border-radius:6px;background:rgba(255,255,255,.1)}
+.copy h1.name{font-size:clamp(72px,9.2vw,128px);letter-spacing:-.02em;margin:12px 0 6px;line-height:.95}
+.tagline{font-family:"Instrument Serif",Georgia,serif;font-size:clamp(26px,3vw,38px);line-height:1.1;margin:0 0 16px;max-width:520px}
+.tagline em{font-style:italic;color:#ffe2b8}
+.copy p.lead{font-size:15.5px;max-width:460px;margin:0 0 20px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 11.5px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#ffe2b8;margin:0 0 24px}
+.meta i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7be08a;margin-right:8px;box-shadow:0 0 0 4px rgba(123,224,138,.25)}
+.scrollcue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.8);text-decoration:none;z-index:3}
+.scrollcue::after{content:"";display:block;width:1px;height:22px;background:rgba(255,255,255,.7);margin:8px auto 0}
+.stage3d{position:relative;display:flex;align-items:center;padding:36px 36px 36px 0}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#06161c;border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 60px -22px rgba(60,16,0,.7),0 0 0 6px rgba(255,255,255,.08)}
+.vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18)}
+.vbar i{display:block;height:100%;width:0;background:#ff9a63}
+.speak{position:absolute;right:14px;bottom:16px;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(36,26,20,.45);color:#fff;cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(4px);z-index:3;padding:0}
+.speak:hover,.speak:focus-visible{background:#fff;color:#a93a14;outline:none}
+.speak.on .w1,.speak.on .w2{animation:wv 1s ease-in-out infinite}.speak.on .w2{animation-delay:.25s}
+@keyframes wv{0%,100%{opacity:.2}50%{opacity:1}}
+.speak.nudge{animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}100%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.hero2.nofx{grid-template-columns:1fr}.hero2.nofx .stage3d{display:none}
+@media (max-width:860px){.scrollcue{display:none}.hero2{grid-template-columns:1fr}.copy{padding:40px 26px 0}.stage3d{padding:8px 22px 30px}}
+</style>
+<header id="top"><div class="wrap"><div class="hero2" id="hero2">
+  <div class="copy">
+    <div class="eyebrow">// Cloud &amp; DevOps Engineer</div>
+    <h1 class="name">Nayan</h1>
+    <p class="tagline">Building <em>secure</em> cloud platforms and the pipelines that ship them.</p>
+    <p class="lead">Cloud and DevOps engineer with 4+ years building and running AWS infrastructure, from EKS and Terraform to GitOps and cloud security.</p>
+    <div class="meta"><span>Vasai, Mumbai</span><span><i></i>Available for work</span><span>4+ years</span></div>
+    <div class="btns">
+      <a class="btn p" href="#work">See my projects</a>
+      <a class="btn" href="https://github.com/nayanvayada-nkv">GitHub</a>
+    </div>
+  </div>
+  <div class="stage3d" id="stage">
+    <div class="vframe" id="vframe">
+      <video id="intro" playsinline muted preload="auto" poster="poster.jpg" aria-label="Nayan introducing himself: cloud and DevOps engineer, welcome to my portfolio">
+        <source src="intro.mp4" type="video/mp4">
+      </video>
+      <div class="vbar"><i id="vprog"></i></div>
+      <button class="speak" id="bSpeak" type="button" aria-label="Play intro with sound or stop it" title="Play / stop with sound">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path class="w1" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="w2" d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </div>
+  </div>
+  <a class="scrollcue" href="#about">Scroll</a>
+</div></div></header>
+
+<style>
+section{padding:76px 0;border-top:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+.sh h2{font-size:clamp(34px,4.5vw,52px)}
+.sh span{font:500 12px/1 "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.12em}
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:48px}
+.about p{margin:0 0 16px;color:var(--mute);font-size:17px}
+.about .big{font-family:"Instrument Serif",serif;font-size:clamp(30px,4vw,44px);line-height:1.12;color:var(--ink);margin-bottom:22px}
+.about .big em{color:var(--accent)}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;align-self:start}
+.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 16px;font-size:14px}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="sh rv"><span>01</span><h2>About</h2></div>
+  <div class="about rv">
+    <div>
+      <div class="big">I care about the details, from clean <em>infrastructure</em> to the last passing check.</div>
+      <p>I started as a PHP developer in 2022 and moved into cloud, DevOps and cloud security from 2023, when I became the sole cloud architect for a production mobile app on AWS. Since then I've been the person who makes infrastructure repeatable, observable and hard to misuse.</p>
+      <p>I like work where security is built in from the first commit: no long-lived keys in CI, signed artifacts, default-deny networking, and decisions written down as ADRs. My side projects are built the same way, with the evidence kept in the repo.</p>
+      <p>I'm now looking for Cloud, DevOps, cloud security or solutions engineering roles in India, the UAE and Europe.</p>
+    </div>
+    <div class="facts"><dl>
+      <dt>Experience</dt><dd>4+ years, Jan 2022 to now</dd>
+      <dt>Focus</dt><dd>AWS, EKS, Terraform, GitOps</dd>
+      <dt>Location</dt><dd>Vasai, Mumbai (open to relocate)</dd>
+      <dt>Studying</dt><dd>MCA (Software Engineering), Amity, 2027</dd>
+      <dt>Earlier</dt><dd>BSc IT, Mumbai University, 2020</dd>
+      <dt>Available</dt><dd>From Dec 2026</dd>
+    </dl></div>
+  </div>
+</div></section>
+
+<style>
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:28px}
+.tl .it{position:relative;padding-bottom:30px}
+.tl .it::before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl h3{font-size:28px}
+.tl .when{font:500 12px/1 "JetBrains Mono",monospace;color:var(--accent);margin:8px 0;letter-spacing:.06em}
+.tl p{margin:0;color:var(--mute);max-width:680px}
+</style>
+<section id="path"><div class="wrap">
+  <div class="sh rv"><span>02</span><h2>Where I've worked</h2></div>
+  <div class="tl rv">
+    <div class="it"><h3>Cloud Engineer · Myzow Solutions LLP</h3><div class="when">JAN 2022 – DEC 2026</div>
+      <p>Joined as a Junior PHP Developer, moved into cloud, DevOps and cloud security from 2023, and was promoted to Cloud Engineer in June 2026. Sole architect of the Roadbee mobile app's AWS infrastructure.</p></div>
+    <div class="it"><h3>MCA, Software Engineering · Amity University</h3><div class="when">EXPECTED 2027</div>
+      <p>Master of Computer Applications, alongside hands-on cloud work.</p></div>
+    <div class="it"><h3>BSc IT · Mumbai University</h3><div class="when">2020</div>
+      <p>Foundation in programming, databases and networking.</p></div>
+  </div>
+</div></section>
+
+<style>
+#work{--bg:#16100c;--ink:#f3e8dc;--mute:#b9a695;--card:#211812;--line:#3a2b20;--accent:#f0764a;background:var(--bg);color:var(--ink);border-top:0}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.chartcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.chartcard h3{font-size:clamp(26px,3vw,34px);margin:12px 0 8px}
+.chartcard h3 span{color:var(--accent)}
+.cnote{margin:0 0 18px;color:var(--mute);font-size:13.5px}
+.cfoot{margin:16px 0 0;color:var(--mute);font-size:12px}
+.hrow{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;margin:8px 0;font:12px/1.2 "JetBrains Mono",monospace;color:var(--mute)}
+.hl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hv{text-align:right;color:var(--ink)}
+.ht{height:14px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}
+.ht i{display:block;height:100%;width:0;border-radius:7px;background:rgba(243,232,220,.38);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.hrow.top .ht i{background:var(--accent)}
+.hrow.part .ht i{background-image:repeating-linear-gradient(45deg,rgba(0,0,0,.28) 0 4px,transparent 4px 8px)}
+.hrow:hover .ht i{background-color:var(--accent)}
+.chartcard.in .ht i{width:var(--w)}
+@media (max-width:860px){.charts{grid-template-columns:1fr}}
+@media (max-width:520px){.hrow{grid-template-columns:104px 1fr 46px;font-size:11px}}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:34px;margin-bottom:22px}
+.tag{font:500 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.feat h3{font-size:clamp(30px,4vw,42px);margin:12px 0}
+.feat p{margin:0 0 14px;color:var(--mute)}
+.layers{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+.layers div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:var(--bg)}
+.layers b{display:block;font:500 11px/1.2 "JetBrains Mono",monospace;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card h3{font-size:26px;margin:10px 0 8px}
+.card p{margin:0 0 16px;color:var(--mute);font-size:14.5px;flex:1}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.stack span{font:400 11.5px/1 "JetBrains Mono",monospace;padding:5px 8px;border-radius:5px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.lnk{font-size:14px;font-weight:500;color:var(--accent);text-decoration:none}
+.lnk:hover{text-decoration:underline}
+@media (max-width:900px){.feat{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.layers{grid-template-columns:1fr}}
+</style>
+<section id="work"><div class="wrap">
+  <div class="sh rv"><span>03</span><h2>Things I've built</h2></div>
+
+  <div class="charts">
+    <div class="chartcard rv">
+      <div class="tag">Run day · 3 Dec 2026</div>
+      <h3><span id="tfTotal">0</span> AWS resources applied with Terraform</h3>
+      <p class="cnote">Resources created by each stack of the Zero Trust EKS platform, taken from the run-day evidence saved in the repo.</p>
+      <div class="hbars" id="chartApply" role="img" aria-label="Bar chart of Terraform resources created per stack"></div>
+      <p class="cfoot">* dev/edge: 12 of 13 created. CloudFront was blocked by an AWS account-verification step.</p>
+    </div>
+    <div class="chartcard rv">
+      <div class="tag">Codebase</div>
+      <h3><span id="locTotal">0</span> lines of code and docs</h3>
+      <p class="cnote">What eks-platform-infra contains by file type: 83 Terraform, 51 YAML, 13 Python, 14 shell and 58 Markdown files.</p>
+      <div class="hbars" id="chartLoc" role="img" aria-label="Bar chart of lines per file type"></div>
+      <p class="cfoot">Includes 11 architecture decision records explaining each design choice.</p>
+    </div>
+  </div>
+
+  <article class="feat rv">
+    <div>
+      <div class="tag">Featured · 2026</div>
+      <h3>Zero Trust EKS platform with pilot-light DR</h3>
+      <p>A multi-region Kubernetes platform on AWS built entirely as code: EKS in Mumbai, a pilot-light disaster-recovery copy in Frankfurt, Argo CD for everything in the cluster, and a supply chain where only scanned, signed images are allowed to run.</p>
+      <p>Every design choice has a written decision record (11 ADRs), and I kept raw command output from a real run day as evidence: Terraform applies, Kyverno denials, pod and policy state.</p>
+      <div class="stack"><span>Terraform</span><span>EKS</span><span>Argo CD</span><span>Kyverno</span><span>Istio ambient</span><span>Cosign + KMS</span><span>Aurora Global DB</span><span>Bedrock</span></div>
+      <a class="lnk" href="https://github.com/nayanvayada-nkv/eks-platform-infra">View repository →</a>
+    </div>
+    <div class="layers">
+      <div><b>Edge</b>CloudFront + WAF to internal ALB</div>
+      <div><b>Identity</b>GitHub OIDC, Pod Identity, no CI keys</div>
+      <div><b>Supply chain</b>Trivy, SBOM, Cosign, deploy by digest via PR</div>
+      <div><b>Cluster</b>Kyverno policies, mTLS, default-deny</div>
+      <div><b>Data</b>Aurora Serverless v2, Valkey, IAM auth</div>
+      <div><b>Observability</b>AMP, Grafana, OTel, SLO burn-rate alerts</div>
+      <div><b>DR</b>Frankfurt pilot light, replicated ECR + KMS</div>
+      <div><b>AI</b>Multi-tenant RAG on pgvector and Bedrock</div>
+    </div>
+  </article>
+
+  <div class="grid rv">
+    <article class="card"><div class="tag">Production</div><h3>Roadbee on AWS</h3>
+      <p>Sole cloud architect for a production mobile app since 2023. A reference version of the architecture is public: 3-tier VPC, ALB, Auto Scaling, RDS Multi-AZ, KMS, CloudWatch alarms and Terraform modules.</p>
+      <div class="stack"><span>VPC</span><span>ALB + ASG</span><span>RDS Multi-AZ</span><span>KMS</span><span>Terraform</span></div>
+      <a class="lnk" href="https://github.com/nayanvayada-nkv/roadbee-aws-production-architecture">View repository →</a></article>
+
+    <article class="card"><div class="tag">Security</div><h3>Multi-account security automation</h3>
+      <p>AWS Organizations with separate Security and Production accounts. GuardDuty findings flow through EventBridge to Lambda, then SNS email alerts and CloudWatch logs.</p>
+      <div class="stack"><span>Organizations</span><span>GuardDuty</span><span>EventBridge</span><span>Lambda</span><span>SNS</span></div>
+      <a class="lnk" href="https://github.com/nayanvayada-nkv/Aws-multi-account-security-project">View repository →</a></article>
+
+    <article class="card"><div class="tag">DevSecOps</div><h3>Fortress Deploy</h3>
+      <p>A secure CI/CD pipeline that blocks hardcoded secrets and vulnerable dependencies before a Dockerised Flask app is deployed to K3s on EC2, with a protected main branch.</p>
+      <div class="stack"><span>GitHub Actions</span><span>Docker</span><span>K3s</span><span>Secret scanning</span></div>
+      <a class="lnk" href="https://github.com/nayanvayada-nkv/fortress-deploy">View repository →</a></article>
+
+    <article class="card"><div class="tag">SRE</div><h3>EKS SRE platform</h3>
+      <p>A Flask REST API built as the base for an SRE project: JSON logs with request-ID tracing, health and readiness probes, 27 passing tests, Docker and ECR. EKS, SLOs and failure injection are the next phases.</p>
+      <div class="stack"><span>Flask</span><span>Docker</span><span>ECR</span><span>pytest</span><span>ELK-ready logs</span></div>
+      <a class="lnk" href="https://github.com/nayanvayada-nkv/eks-sre-platfrom">View repository →</a></article>
+
+    <article class="card"><div class="tag">FinOps</div><h3>Cloud cost optimisation Lambda</h3>
+      <p>A Lambda function that cleans up unused EBS snapshots and flags idle EC2 instances so teams can cut avoidable spend.</p>
+      <div class="stack"><span>Python</span><span>Lambda</span><span>EBS</span><span>EC2</span></div>
+      <a class="lnk" href="https://github.com/nayanvayada-nkv/AWS-Cloud-Optimization-Lambda">View repository →</a></article>
+
+    <article class="card"><div class="tag">GenAI</div><h3>AI customer support on Lambda</h3>
+      <p>A serverless support assistant: API Gateway to Lambda to Claude 3 Haiku on Amazon Bedrock, secured with IAM. Built for the AWS Lambda Hackathon 2025.</p>
+      <div class="stack"><span>Lambda</span><span>API Gateway</span><span>Bedrock</span><span>Python</span></div>
+      <a class="lnk" href="https://github.com/nayanvayada-nkv/ai-customer-support-aws-lambda">View repository →</a></article>
+  </div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sk div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.sk h3{font-size:24px;margin-bottom:10px}
+.sk ul{margin:0;padding:0;list-style:none;color:var(--mute);font-size:14.5px;line-height:1.9}
+@media (max-width:900px){.sk{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sk{grid-template-columns:1fr}}
+</style>
+<section id="skills" style="border-top:0"><div class="wrap">
+  <div class="sh rv"><span>04</span><h2>Skills</h2></div>
+  <div class="sk rv">
+    <div><h3>Cloud</h3><ul><li>AWS: EKS, VPC, IAM, RDS/Aurora</li><li>CloudFront, WAF, ALB, Lambda</li><li>KMS, Secrets Manager</li><li>Bedrock</li></ul></div>
+    <div><h3>Platform</h3><ul><li>Kubernetes, Helm</li><li>Terraform</li><li>GitHub Actions, Argo CD</li><li>Docker, Karpenter</li></ul></div>
+    <div><h3>Security</h3><ul><li>Zero Trust, least privilege</li><li>GuardDuty, Security Hub, Config</li><li>Kyverno, Cosign, Trivy, SBOM</li><li>OIDC instead of static keys</li></ul></div>
+    <div><h3>Observability</h3><ul><li>Prometheus, Grafana</li><li>ELK stack</li><li>OpenTelemetry, X-Ray</li><li>SLOs and burn-rate alerts</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.cta{background:linear-gradient(150deg,#e8683a,#f2a65a);color:#fff;border-radius:26px;padding:56px 32px;text-align:center}
+.cta h2{font-size:clamp(36px,5vw,60px);margin-bottom:14px}
+.cta p{margin:0 auto 26px;max-width:520px;opacity:.95}
+.cta .btn{border-color:#fff;color:#fff}
+.cta .btn.p{background:#fff;color:#b8431d}
+.cta .btn:hover{background:rgba(255,255,255,.18)}
+.cta .btn.p:hover{background:#fff}
+footer{padding:28px 0 44px;color:var(--mute);font-size:13px;text-align:center}
+</style>
+<section id="contact" style="border:0"><div class="wrap">
+  <div class="cta rv">
+    <h2>Let's build something secure.</h2>
+    <p>Open to Cloud, DevOps, cloud security and solutions roles in India, the UAE and Europe.</p>
+    <div class="btns" style="justify-content:center">
+      <a class="btn p" href="mailto:vayadanayan21@gmail.com">vayadanayan21@gmail.com</a>
+      <a class="btn" href="https://github.com/nayanvayada-nkv">github.com/nayanvayada-nkv</a>
+    </div>
+  </div>
+</div></section>
+<footer>© 2026 Nayan Vayada · Vasai, Mumbai</footer>
+
+<script>
+(function(){
+  // scroll reveal
+  try{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  }catch(e){document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')})}
+
+  // intro video: starts 1 s after load, sound on when the browser allows it
+  var v=document.getElementById('intro'),btn=document.getElementById('bSpeak'),prog=document.getElementById('vprog'),frame=document.getElementById('vframe');
+  var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches,blocked=false,started=false,seen=false;
+  function setOn(on){btn.classList.toggle('on',!!on)}
+  function withSound(){blocked=false;btn.classList.remove('nudge');v.muted=false;v.currentTime=0;
+    var p=v.play();if(p&&p.catch)p.catch(function(){muted()})}
+  function muted(){blocked=true;v.muted=true;setOn(false);btn.classList.add('nudge');var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  v.addEventListener('playing',function(){setOn(!v.muted)});
+  v.addEventListener('pause',function(){setOn(false)});
+  v.addEventListener('ended',function(){setOn(false);prog.style.width='100%'});
+  v.addEventListener('timeupdate',function(){if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+'%'});
+  btn.addEventListener('click',function(){
+    if(!v.paused&&!v.muted&&!v.ended){v.pause();v.muted=true;return}
+    withSound()});
+  ['pointerdown','keydown','touchstart'].forEach(function(n){window.addEventListener(n,function f(e){
+    if(!blocked||(e.target&&e.target.closest&&e.target.closest('#bSpeak')))return;
+    window.removeEventListener(n,f);if(blocked)withSound()},{passive:true})});
+  function begin(){if(started||reduce)return;started=true;
+    setTimeout(function(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){muted()})},1000)}
+  try{new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting){seen=true;begin()}
+    else if(seen&&!v.paused){v.pause();v.muted=true}})},{threshold:.35}).observe(frame)}catch(e){begin()}
+})();
+</script>
+<script>
+(function(){
+  function build(id,rows,unit,totalId){
+    var el=document.getElementById(id),max=Math.max.apply(null,rows.map(function(r){return r.v})),sum=0;
+    rows.forEach(function(r,i){sum+=r.v;
+      var row=document.createElement('div');row.className='hrow'+(r.v===max?' top':'')+(r.part?' part':'');
+      row.innerHTML='<span class="hl"></span><span class="ht"><i></i></span><span class="hv"></span>';
+      row.children[0].textContent=r.l;row.children[2].textContent=r.v.toLocaleString('en-US');
+      var bar=row.querySelector('i');bar.style.setProperty('--w',(r.v/max*100)+'%');bar.style.transitionDelay=(i*70)+'ms';
+      row.title=r.l+': '+r.v.toLocaleString('en-US')+' '+unit;el.appendChild(row)});
+    document.getElementById(totalId).textContent=sum.toLocaleString('en-US')}
+  build('chartApply',[
+    {l:'dev/eks',v:50},{l:'dev/network',v:35},{l:'shared/security',v:26},{l:'dev/data',v:22},{l:'dev/observability',v:20},
+    {l:'bootstrap',v:13},{l:'dev/edge *',v:12,part:1},{l:'dev/platform',v:7},{l:'shared/supply-chain',v:6},{l:'dev/chaos',v:4}],'resources','tfTotal');
+  build('chartLoc',[
+    {l:'Terraform (HCL)',v:4352},{l:'Docs (Markdown)',v:2888},{l:'YAML (GitOps, CI)',v:1741},{l:'Python (app)',v:1670},{l:'Shell (scripts)',v:336}],'lines','locTotal');
+})();
+</script>
+</body>
+</html>
